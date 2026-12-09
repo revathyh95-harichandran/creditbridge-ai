@@ -710,7 +710,7 @@ creditbridge-ai/
 ├── reports/                  # write-ups, result tables (CSV/JSON) and figures/
 ├── dashboards/dashboard_overview.png
 ├── data/                     # raw/ and processed/ - git-ignored (Kaggle rules)
-├── AI_USAGE.md, LICENSE, requirements.txt, requirements-dev.txt, ruff.toml
+├── LICENSE, requirements.txt, requirements-dev.txt, ruff.toml
 └── README.md
 ```
 
@@ -877,15 +877,3 @@ they also run on GitHub Actions on every push. They cover:
   applicants (reject inference).
 - **The fairness check is not a legal review.**
 - Next: monitoring for drift over time, and a profit-based cut-off using real loan margins.
-
-## AI Usage Declaration
-
-I used **Claude Code** (an AI coding assistant made by Anthropic) as an assistant in this
-project. The research question, the choice of dataset, the analysis plan and all final
-decisions are my own. I wrote every prompt, reviewed every output, and checked the
-results before accepting them. The tool mainly helped with writing code, drafting
-documentation and charts, and handling routine tasks. That gave me more time to
-brainstorm, ask analytical questions and explore the data in more depth. Where the tool
-suggested an approach, I evaluated it and decided whether to use it. Version 2 (the leak-free pipeline, Part 1 and the app) brings in methods from my
-data-mining course; I approved the upgrade plan and reviewed the result. A full breakdown is
-in [AI_USAGE.md](AI_USAGE.md).
