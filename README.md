@@ -1,14 +1,26 @@
-# creditbridge-ai
+# CreditBridge — Credit Risk Decision Pipeline
 
 [![tests](https://github.com/revathyh95-harichandran/creditbridge-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/revathyh95-harichandran/creditbridge-ai/actions/workflows/tests.yml)
+![DuckDB](https://img.shields.io/badge/DuckDB-SQL-FFF000) ![Power BI](https://img.shields.io/badge/Power%20BI-dashboard-F2C811) ![pytest](https://img.shields.io/badge/pytest-98%20tests-0A9EDC)
 
-Credit risk analytics on the [Home Credit Default Risk](https://www.kaggle.com/competitions/home-credit-default-risk)
-dataset (307,511 loan applications), from a business question to a deployed decision tool.
+**Should a lender approve this loan? On 307,511 real applications, my decision rule is 15 %
+cheaper than approving everyone, and a loan officer can still read why it says no.**
 
-**In one line:** a leak-free scikit-learn pipeline and a cost-based cut-off make the lender's
-approve/decline decision **15% cheaper than approving everyone** on an untouched test set
-(saving 62 per 1,000 applicants, 95% range 55–69), with an explainable logistic regression
-that is within half a point of a gradient-boosting black box.
+| Power BI dashboard (307K applicants) | Cost of each cut-off, judged in money |
+|---|---|
+| ![Power BI dashboard](dashboards/dashboard_overview.png) | ![Cost curve](reports/figures/cost_curve.png) |
+
+| Before | After |
+|---|---|
+| Approve everyone: 404 cost units per 1,000 applicants | Cost-based cut-off: 62 saved per 1,000 (−15 %) on an untouched test set |
+| v1 cleaned data before the split (a leak) | One scikit-learn pipeline refitted inside every CV fold, tested |
+| Black-box model | 10-field scorecard, ROC-AUC 0.749, within 0.005 of gradient boosting |
+
+**Stack:** Python · DuckDB + SQL · scikit-learn · Power BI · Streamlit · pytest (98 tests) · GitHub Actions · ruff
+
+**Non-technical?** Read the one-page [analyst summary](reports/analyst_summary.md).
+
+Built by **Revathy Harichandran** · [LinkedIn](https://www.linkedin.com/in/revathy-harichandran) · [GitHub](https://github.com/revathyh95-harichandran)
 
 | | |
 |---|---|
@@ -17,14 +29,10 @@ that is within half a point of a gradient-boosting black box.
 | **Decision science** | error costs, cost-based cut-off, one-time test with bootstrap uncertainty, fairness check |
 | **Engineering** | 98 pytest tests on made-up data, GitHub Actions CI, ruff, a Streamlit app |
 
-Non-technical? Start with [reports/analyst_summary.md](reports/analyst_summary.md), a
-one-page summary with no code or jargon.
-
 The project has two parts:
 - **Part 1: should we approve this loan?** A full approve/decline model for every applicant,
   judged in money, not accuracy.
 - **Part 2: the thin-file question.** Can we score people with almost no credit history?
-  (The project's original question, now re-run on the leak-free pipeline.)
 
 ---
 
